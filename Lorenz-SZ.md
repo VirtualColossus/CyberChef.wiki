@@ -92,7 +92,7 @@ You must enter the specified number of . or x characters only for the setting to
 
 If you would like to know more about the Lorenz SZ cipher attachment or to find out the incredible story of the people and machines that helped to break it at Bletchley Park, please try the following links:
 
-[VirtualColossus](https://lorenz.virtualcolossus.co.uk) - Online simulations including Colossus and the Lorenz SZ40/42.
+[virtualcolossus.co.uk](https://lorenz.virtualcolossus.co.uk) - Online simulations including Colossus and the Lorenz SZ40/42.
 
 [TNMOC](https://www.tnmoc.org) - The National Museum of Computing where you can see working reconstructions of Colossus, the Tunny machine, Heath Robinson & the Bombe plus an actual Lorenz SZ42.
 
