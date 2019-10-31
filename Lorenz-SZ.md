@@ -2,7 +2,7 @@
 
 ### About the Lorenz
 
-The Lorenz SZ40, SZ42A and SZ24B were a range of teleprinter cipher attachment machines developed by C. Lorenz AG in Berlin during World War II. The SZ model name is from the German "Schlüssel-Zusatz" which means cipher attachment.
+The [Lorenz](https://en.wikipedia.org/wiki/Lorenz_cipher) SZ40, SZ42A and SZ24B were a range of teleprinter cipher attachment machines developed by C. Lorenz AG in Berlin during World War II. The SZ model name is from the German "Schlüssel-Zusatz" which means cipher attachment.
 
 The Enigma cipher machine was portable enough for front line troops, but it required two operators at each end of the link - one to encipher the message one letter at a time and another to transmit it via Morse code. What was required by the German high command was something faster and even more secure to transmit messages directly between Berlin and the front-line generals. Lorenz built a machine which would attach between two remote teleprinters and automatically encipher and decipher the letters being typed.
 
@@ -38,7 +38,7 @@ We want to send the following message:
 
 `THIS IS A TEST TRANSMISSION, FROM A LORENZ SZ42 CIPHER ATTACHMENT, USING CYBERCHEF.`
 
-Set the Model dropdown menu to `SZ42a` and the Wheel Pattern to `KH Pattern`. The wheel pattern is a pre-set pattern of the total of 501 cams on each of the rotors which will each generate a different encryption output.
+Either click [this](http://127.0.0.1:8080/#recipe=Lorenz('SZ42a','KH%20Pattern',false,'Send','Plaintext','Plaintext','5/8/9',1,1,1,1,1,1,1,1,1,1,1,1,'.x...xx.x.x..xxx.x.x.xxxx.x.x.x.x.x..x.xx.x','.xx.x.xxx..x.x.x..x.xx.x.xxx.x....x.xx.x.x.x..x','.x.x.x..xxx....x.x.xx.x.x.x..xxx.x.x..x.x.xx..x.x.x','.xx...xxxxx.x.x.xx...x.xx.x.x..x.x.xx.x..x.x.x.x.x.x.','xx...xx.x..x.xx.x...x.x.x.x.x.x.x.x.xx..xxxx.x.x...xx.x..x.','x.x.x.x.x.x...x.x.x...x.x.x...x.x....','.xxxx.xxxx.xxx.xxxx.xx....xxx.xxxx.xxxx.xxxx.xxxx.xxx.xxxx...','.x...xxx.x.xxxx.x...x.x..xxx....xx.xxxx..','x..xxx...x.xxxx..xx..x..xx.xx..','..xx..x.xxx...xx...xx..xx.xx.','xx..x..xxxx..xx.xxx....x..','xx..xx....xxxx.x..x.x..')&input=VEhJUyBJUyBBIFRFU1QgVFJBTlNNSVNTSU9OLCBGUk9NIEEgTE9SRU5aIFNaNDIgQ0lQSEVSIEFUVEFDSE1FTlQsIFVTSU5HIENZQkVSQ0hFRi4) to view in CyberChef or set the Model dropdown menu to `SZ42a` and the Wheel Pattern to `KH Pattern`. The wheel pattern is a pre-set pattern of the total of 501 cams on each of the rotors which will each generate a different encryption output.
 
 Next, make sure the KT-Schalter option is not ticked, set the Mode to `Send`, the Input Type to `Plaintext` and the ITA2 Format to `5/8/9`.
 
@@ -48,7 +48,7 @@ Finally type the above message into the Input section - you should receive the O
 
 As well as setting the wheel patterns on each of the rotors (which was done on a regular schedule), each of the twelve rotors could be rotated around to set a start position which would show as a number in a window in the front of the machine. Changing these alters which letters are generated and therefore, changes the enciphered message. This was required to be changed to a new setting before each new message was transmitted.
 
-Try setting the wheels to the following start positions.
+Try setting the wheels to the following start positions, or click [this](http://127.0.0.1:8080/#recipe=Lorenz('SZ42a','KH%20Pattern',false,'Send','Plaintext','Plaintext','5/8/9',20,32,9,51,47,2,18,26,6,29,16,4,'.x...xx.x.x..xxx.x.x.xxxx.x.x.x.x.x..x.xx.x','.xx.x.xxx..x.x.x..x.xx.x.xxx.x....x.xx.x.x.x..x','.x.x.x..xxx....x.x.xx.x.x.x..xxx.x.x..x.x.xx..x.x.x','.xx...xxxxx.x.x.xx...x.xx.x.x..x.x.xx.x..x.x.x.x.x.x.','xx...xx.x..x.xx.x...x.x.x.x.x.x.x.x.xx..xxxx.x.x...xx.x..x.','x.x.x.x.x.x...x.x.x...x.x.x...x.x....','.xxxx.xxxx.xxx.xxxx.xx....xxx.xxxx.xxxx.xxxx.xxxx.xxx.xxxx...','.x...xxx.x.xxxx.x...x.x..xxx....xx.xxxx..','x..xxx...x.xxxx..xx..x..xx.xx..','..xx..x.xxx...xx...xx..xx.xx.','xx..x..xxxx..xx.xxx....x..','xx..xx....xxxx.x..x.x..')&input=VEhJUyBJUyBBIFRFU1QgVFJBTlNNSVNTSU9OLCBGUk9NIEEgTE9SRU5aIFNaNDIgQ0lQSEVSIEFUVEFDSE1FTlQsIFVTSU5HIENZQkVSQ0hFRi4) to see directly.
 
 ψ1 to `20`, ψ2 to `32`, ψ3 to `9`, ψ4 to `51`, ψ5 to `47`
 M37 to `2`, M61 to `18`
@@ -60,7 +60,7 @@ This should change the enciphered output to
 
 To decipher, we are only expecting an input of ITA2 characters as this would have come directly from a Lorenz cipher machine.
 
-Set the Wheel Pattern to the `BREAM Pattern` and set the Mode to `Receive`. Leave the wheel start positions the same as the settings above. Now type in the following received message into the input.
+Click [this](http://127.0.0.1:8080/#recipe=Lorenz('SZ42a','BREAM%20Pattern',false,'Receive','Plaintext','Plaintext','5/8/9',20,32,9,51,47,2,18,26,6,29,16,4,'.x...xx.x.x..xxx.x.x.xxxx.x.x.x.x.x..x.xx.x','.xx.x.xxx..x.x.x..x.xx.x.xxx.x....x.xx.x.x.x..x','.x.x.x..xxx....x.x.xx.x.x.x..xxx.x.x..x.x.xx..x.x.x','.xx...xxxxx.x.x.xx...x.xx.x.x..x.x.xx.x..x.x.x.x.x.x.','xx...xx.x..x.xx.x...x.x.x.x.x.x.x.x.xx..xxxx.x.x...xx.x..x.','x.x.x.x.x.x...x.x.x...x.x.x...x.x....','.xxxx.xxxx.xxx.xxxx.xx....xxx.xxxx.xxxx.xxxx.xxxx.xxx.xxxx...','.x...xxx.x.xxxx.x...x.x..xxx....xx.xxxx..','x..xxx...x.xxxx..xx..x..xx.xx..','..xx..x.xxx...xx...xx..xx.xx.','xx..x..xxxx..xx.xxx....x..','xx..xx....xxxx.x..x.x..')&input=Q0g1OFVTT1FXUlRSSU1XL09HWFIzUTVQLy9HRFZZTzNJNFRXRTNWVFZJU1lJQUdRNUgzVUxQSTRQQVNMQTRKT0lOSlJLM0FNVDQ4NUtSTDNEM1ZGSVhaR0RRRktZUUE) or set the Wheel Pattern to the `BREAM Pattern` and set the Mode to `Receive`. Leave the wheel start positions the same as the settings above. Now type in the following received message into the input.
 
 `CH58USOQWRTRIMW/OGXR3Q5P//GDVYO3I4TWE3VTVISYIAGQ5H3ULPI4PASLA4JOINJRK3AMT485KRL3D3VFIXZGDQFKYQA`
 
