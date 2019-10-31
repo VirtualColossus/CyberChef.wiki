@@ -87,3 +87,13 @@ The SZ42b was almost identical to the SZ42a with the further addition of another
 If you really want to customise your pin settings more than just the few supplied, change the Wheel Pattern dropdown to `Custom`. This will allow you to set each of the pins separately for each of the twelve rotors.
 
 You must enter the specified number of . or x characters only for the setting to be valid. A . denotes an off position (0) while an x denotes an on (or 1).
+
+### Further Information
+
+If you would like to know more about the Lorenz SZ cipher attachment or to find out the incredible story of the people and machines that helped to break it at Bletchley Park, please try the following links:
+
+[VirtualColossus](https://lorenz.virtualcolossus.co.uk) - Online simulations including Colossus and the Lorenz SZ40/42.
+
+[TNMOC](https://www.tnmoc.org) - The National Museum of Computing where you can see working reconstructions of Colossus, the Tunny machine, Heath Robinson & the Bombe plus an actual Lorenz SZ42.
+
+[Bletchley Park](https://www.bletchleypark.org.uk) - The code breaking site where Lorenz was cracked.
