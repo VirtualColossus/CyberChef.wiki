@@ -10,7 +10,7 @@ This document will take you through an example process used on Colossus to get t
 
 #### Wheel breaking
 
-We will assume that we have already broken the wheel patterns for this message. Wheel breaking meant working out the pin settings of all of the 501 pins on each of the twelve Lorenz cipher wheels. This was generally done using a few methods including from messages in depth (where a number of messages were received enciphered with the same key) or by a process called rectangling.
+We will assume that we have already broken the wheel patterns for this message. Wheel breaking meant working out the pin settings of all of the 501 pins on each of the twelve Lorenz cipher wheels. This was generally done using a few methods including from messages in depth (where a number of messages were received enciphered with the same key) in a process devised by Alan Turing called Turingery. Later, a new process called rectangling allowed wheel breaking potentially using a single long message.
 
 Colossus could help with rectangling to assist with wheel breaking, and Colossus 6 was used almost exclusively for this, but in general, wheel breaking was done by hand methods.
 
@@ -34,13 +34,14 @@ Click the QBusZ dropdown and select the direct input `Z`.
 
 Making sure the K Rack Option is on `Select Program`, choose the `Letter Count` program from the Program to run dropdown.
 
+This program simply sets no conditions to check and assigns the result to the first of Colossus' five counters (ie, match any character input and count it).
+
+In the Output section, you should see the result of Counter 1 showing a total of **5667** characters on our tape.
+
 #### Finding the first two Chi wheel starts using Bill Tutte's 1+2=. Break In
 
 On Colossus, these are set using U-shaped pins for the Psi and Motor rotors at the rear of the machine and for the Chi wheels by fitting plugs on a separate break-out board at the front. For this example message, the pattern we want to select is the KH Pattern. Make sure that `KH Pattern` is showing in the Pattern dropdown.
 
-This program simply sets no conditions to check and assigns the result to the first of Colossus' five counters (ie, match any character input and count it).
-
-In the Output section, you should see the result of Counter 1 showing a total of 5667 characters on our tape.
 
 #### Calculate Chi wheel 4 and 5 starting positions
 
