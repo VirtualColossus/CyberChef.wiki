@@ -96,6 +96,26 @@ The output should show that the maximum count where X1=31 and X2=5 is **969** wh
 
 #### Completing Chi wheel 3
 
+We are closing in on the settings for all of the Chi rotors, just one more to find. This is a simple run to get a count of a few set characters for which the count should be higher in the delta plaintext. We will count the number of /(null), 5(figure shift) and U characters for ΔZ+ΔX given the start positions of X1,X2,X4 and X5.
+
+In the Program to run dropdown, change to the `/,5,U` run.
+
+We need to set the fixed start positions for rotors X4 and X5 we found in the previous run.
+
+Set Start X4 option to `15` and the Start X5 option to `8`.
+
+This time, we simply want to step the X3 rotor so set the Fast Step dropdown to `X3` and the Slow Step to blank.
+
+As we are only running a single rotor this time and X3 only has 29 positions, we can let Colossus print out all of the results for comparison.
+
+Change the Set Total to `0` so all results will be printed and click `Bake!`.
+
+Colossus' printout should give a large maximum count for the / character in counter a of **360** and also for the U character in counter c of **231**. We can conclude therefore that the start position of X3 should be **X3=10**
+
+Congratulations - we have our Chi wheel settings for this message.
+
+`X1=31, X2=5, X3=10, X4=15 and X5=8`
+
 #### Calculating the motor settings
 
 #### 
