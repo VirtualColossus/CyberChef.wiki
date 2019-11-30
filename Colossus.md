@@ -112,9 +112,13 @@ Change the Set Total to `0` so all results will be printed and click `Bake!`.
 
 Colossus' printout should give a large maximum count for the / character in counter a of **360** and also for the U character in counter c of **231**. We can conclude therefore that the start position of X3 should be **X3=10**
 
-Congratulations - we have our Chi wheel settings for this message.
+Congratulations! We have our Chi wheel settings for this message.
 
 `X1=31, X2=5, X3=10, X4=15 and X5=8`
+
+At this point, where we can calculate the de-chi of the message (the result of the ciphertext minus the key added by the Chi wheels), the job was generally passed onto the Testery where code breakers like Jerry Roberts would manually work the final Psi and Motor settings out. This meant the limited number of Colossus machines could get on with the next break in for another message.
+
+Colossus was quite capable of working through and calculating the settings for the whole message so if you're up for the challenge, you can continue on to see if you can get all twelve settings for this message.
 
 #### Calculating the motor settings
 
@@ -124,6 +128,52 @@ Congratulations - we have our Chi wheel settings for this message.
 ### Addendum
 
 #### 4=5=/1=2 Advanced
+
+This addendum shows how to program the K Rack (key rack) switches on Colossus to perform the 4=5=/1=2 algorithm.
+
+First, to make sure we are at the same starting point, where we have our input ciphertext loaded and have just finished calculating the start positions of the X1 and X2 wheels, click [this]()
+
+The part of the K Rack we are interested in using is the conditional section which is the set of switches at the top of the board. This operation hides most of the settings as default to save too many options at once, so we need to show just the conditional parts.
+
+In the K Rack Option dropdown, select `Top Section - Conditional`.
+
+For simplicity, let's set the QBus input to simply be the characters of the Z input (the input ciphertext). This means we should be able to do some simple counting of characters.
+
+Set the QBusZ dropdown to `Z` and the QBusX to blank.
+
+Colossus has several conditional rows which can each work simultaneously on the five impulses of data coming in on the Q bus. By default, each of the rows are logically AND together. There are five switches for each row marked R1-Q1 to R1-Q5 for row 1. Each switch can be changed to match either a dot, a cross or both. We can use these to match specific characters, for example, the letter B in ITA2 code is x..xx so if we set the switches R1-Q1 to R1-Q5 to x..xx respectively, then this row will match any input on the Qbus where the result is a letter B.
+
+For each row, we can specify which of Colossus' five counters we are going to add our result to. Select the R1-Counter dropdown and choose number `1` counter. Click the `Bake!` button if you have Auto Bake switched off.
+
+The output will show the results of the five counters so you should see that the number of letter Bs in the cipher text is **163**.
+
+A further switch is available on each row which is the Negate key. Clicking this will give all positions where the input is NOT the letter B.
+
+Click the `R1-Negate` checkbox.
+
+The output will change to show a count of all characters that are not B, a total of **5504**.
+
+Back to our initial algorithm, the 4=5=/1=2. For this, we want to find all character where the impulse in Q1,Q2,Q4 and Q5 are all equal. To do this, we'll firstly use the top row to find where each of these four impulses are a dot.
+
+Set R1-Q1, R1-Q2, R1-Q4 and R1-Q5 to `Up (.)`. Set R1-Q3 to `Center` which means anything will match. For the moment, untick the `R1-Negate` checkbox and finally, make sure to set R1-Counter to `1`.
+
+Now, we're going to set the same thing on row 2 but checking where all four impulses are a cross.
+
+Set R2-Q1, R2-Q2, R2-Q4 and R2-Q5 to `Down (x)`. Set R2-Q3 to `Center`, untick the `R2-Negate` checkbox and finally, make sure to set R2-Counter to also count to `1`.
+
+The logic for this is now currently count into counter 1 where the QBus matches ..?.. AND xx?xx which is obviously wrong and can never be set! We require ..?.. OR xx?xx for which we can do a clever bit of logic.
+
+An OR logic can be achieved by the following A OR B = NOT(NOTA AND NOTB) which we can do on Colossus as follows.
+
+Set the `R1-Negate` and `R2-Negate` checkboxes which give NOT A and NOT B.
+
+Under the third row is a further checkbox which you should click called `Negate All` which does a NOT on all of the results above.
+
+To run the full calculation, we must remember to set our QBus inputs back to the delta values required.
+
+Set the QBusZ dropdown to `ΔZ` and the QBusX to `ΔX`.
+
+This means we have achieved our calculation to find where row 1 OR row 2 impulses are equal and count them into counter 1.
 
 
 ### Example received message on KH Pattern settings
