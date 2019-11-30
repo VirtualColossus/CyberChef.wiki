@@ -143,6 +143,8 @@ Set the QBusZ dropdown to `Z` and the QBusX to blank.
 
 Colossus has several conditional rows which can each work simultaneously on the five impulses of data coming in on the Q bus. By default, each of the rows are logically AND together. There are five switches for each row marked R1-Q1 to R1-Q5 for row 1. Each switch can be changed to match either a dot, a cross or both. We can use these to match specific characters, for example, the letter B in ITA2 code is x..xx so if we set the switches R1-Q1 to R1-Q5 to x..xx respectively, then this row will match any input on the Qbus where the result is a letter B.
 
+Set R1-Q1, R1-Q4 and R1-Q5 to `Down (x)` and R1-Q2 and R1-Q3 to `Up (.)`.
+
 For each row, we can specify which of Colossus' five counters we are going to add our result to. Select the R1-Counter dropdown and choose number `1` counter. Click the `Bake!` button if you have Auto Bake switched off.
 
 The output will show the results of the five counters so you should see that the number of letter Bs in the cipher text is **163**.
