@@ -54,35 +54,56 @@ Now we can select the Program to run dropdown and choose the `1+2=.` calculation
 
 You should at the point get a count in the output section, but this is only counting where the start position of Chi rotor 1 & 2 are set to position 1 and working out the calculation all the way down the tape. What we need is to step each wheel one at a time so we try the same calculation on every possible start position.
 
-Before we set Colossus to do this, I recommend setting the CyberChef auto-calculate check box to off. While it only takes a reasonably fast computer a few seconds to run the full set of calculations, it can be a little annoying to do this while setting each of the last values.
+Before we set Colossus to do this, I recommend setting the CyberChef `Auto Bake` check box to off. While it only takes a few seconds for a reasonably fast computer to run the full set of calculations, it can be a little annoying for it to do this while setting each of the last values.
  
-To do this, select the dropdown marked Fast Step and set this to `X1`. In the Slow Step dropdown, set `X2`. This means that for each time Colossus counts the whole tape, it will step the start position of the Chi 1 rotor on one place. Once the Chi 1 rotor has done a full rotation (41 positions), then the slow step Chi 2 rotor will step one place. This is repeated until the Chi 2 rotor has completed all of it’s 31 places too.
+To set the rotor stepping, select the dropdown marked Fast Step and set this to `X1`. In the Slow Step dropdown, set `X2`. This means that for each time Colossus counts the whole tape, it will step the start position of the Chi 1 rotor on one place. Once the Chi 1 rotor has done a full rotation (41 positions), then the slow step Chi 2 rotor will step one place. This is repeated until the Chi 2 rotor has completed all of it’s 31 places too.
 
-If we run this now by clicking on the Bake Now button, we will get a result printed out for each of the 1271 possible start positions. To make this easier, we can choose a Set Total value which means Colossus will only print out a result where the result is above our set total.
+If we run this now by clicking on the `Bake!` button, we will get a result printed out for each of the 1271 possible start positions. To make this easier, we can choose a Set Total value which means Colossus will only print out a result where the result is above a fixed value.
 
 The calculation to work out what the set total is for the 1+2=. is as follows.  We are using two elements of the five in the ITA2 characters, X1 and X2, so the expected random score is half n, i.e. 2834. The standard deviation(sigma) of this is ½(sqroot(n)) = 37.6 which, for a 1+2=. run was usually set to 2.5 times sigma up on the random score. This is 2834+94 = 2928.
 
 Type `2928` in the Set Total value.
 
-Finally, start Colossus running by clicking the `Bake Now` button. After a few seconds, the printed output will show displaying any start positions for X1 and X2 where the count is above 2928.
+Finally, start Colossus running by clicking the `Bake!` button. After a few seconds, the printed output will show displaying any start positions for X1 and X2 where the count is above 2928.
 
-Each line on the printer shows the fast and slow starting setting then the result. Each of the five counters on Colossus is shown by a single lower case letter. Counter 1 shows as the letter a up to Counter 5 which shows as the letter e.
+Each line on the printer shows the fast and slow starting setting then the result. Each of the five counters on Colossus is shown by a single lower case letter. Counter 1 shows as the letter a up to Counter 5 which would show as the letter e.
 
-You should find the top count on the setting where **X1=31** and **X2=5** with a result of **3109**. This value is about 7 sigma above what would be expected for a random string of letters – absolutely certain! 
+You should find the top count on the setting where **X1=31** and **X2=5** with a result of **3108**. This value is about 7 sigma above what would be expected for a random string of letters – absolutely certain! 
 
 #### Calculate Chi wheel 4 and 5 starting positions
 
-Now we have the start positions for X1 and X2, we can use those to calculate the rotors starts for X4 and X5 with more certainty.
+Now we have the start positions for X1 and X2, we can use those to assist in the calculation for the rotors starts for X4 and X5.
 
 The calculation we will use in this case is called 4=5=/1=2 where the items to the right of the / are known. This means count results where impulse 4 = impulse 5 where the known values for impulse 1 = impulse 2.
 
-We are still using the delta values of Z and X so leave these as before. Choose the Program to run and set it to 4=5=/1=2.
+We are still using the QBus values of ΔZ and ΔX so leave these as before. Choose the Program to run and set it to `4=5=/1=2`.
+
+The algorithm assumes that we know X1 and X2 so we need to set the start positions for those rotors to the values we found in the first run.
+
+In the input marked Start X1, type `31`. In the input marked Start X2, type `5`.
+
+This time, rather than using the addition part of the Colossus K Rack, we are going to be using two of the Conditional section rows which can match and count impulses. The options this program sets are to count only where the impulses 1,2,4 and 5 generated by our ΔZ+ΔX input are all equal to a dot or where these inputs are all equal to a cross.
+
+If you would like more information on how to set this program manually, see the advanced settings addendum below [4=5=/1=2 Advanced](#4512-advanced).
+
+Next, we must change the two rotors that we are stepping so click on the Fast Step and Slow Step dropdowns and change them to X4 and X5 respectively. This will give us a total of 26 x 23 = 598 loops through the cipher text.
+
+Lastly, before we begin this run, we should calculate the Set Total value. The expected random score for four elements out of five is n/8 which gives 709. The sigma is 1/4 sqrt(3n) which equals 32.6. This algorithm usually sets at 5 to 6 sigma so the Set Total should be random + 5 sigma = 872.
+
+Type `872` in the Set Total value and click `Bake!`.
+
+The output should show that the maximum count where X1=31 and X2=5 is **969** where **X4=15** and **X5=8**
+
 #### Completing Chi wheel 3
 
 #### Calculating the motor settings
 
 #### 
 
+
+### Addendum
+
+#### 4=5=/1=2 Advanced
 
 
 ### Example received message on KH Pattern settings
