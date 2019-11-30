@@ -25,6 +25,7 @@ On the Input section of the Colossus Receipe, you will next find three settings 
 The Limitation dropdown can be used to assign the limitation used on the Lorenz machine. A number of different models were released of the Lorenz during the war, each having a slightly different method of calculating how the Motor rotors stepped the Chi rotors. This setting will be needed when calculating the Psi rotors later.
 
 The K Rack Option is to make the number of arguments on show within the Colossus Ingredient a little less daunting! For the moment, leave this on Select Program which means we can assign all of the settings for a particular "program" by selecting from a simple dropdown. Later, we can use this to assign the switches in a more advanced way.
+On Colossus, the wheel settings are set using U-shaped pins for the Psi and Motor rotors at the rear of the machine and for the Chi wheels by fitting plugs on a separate break-out board at the front. For this example message, the pattern we want to select is the KH Pattern. Make sure that `KH Pattern` is showing in the Pattern dropdown.
 
 #### Running a letter count
 
@@ -40,11 +41,42 @@ In the Output section, you should see the result of Counter 1 showing a total of
 
 #### Finding the first two Chi wheel starts using Bill Tutte's 1+2=. Break In
 
-On Colossus, these are set using U-shaped pins for the Psi and Motor rotors at the rear of the machine and for the Chi wheels by fitting plugs on a separate break-out board at the front. For this example message, the pattern we want to select is the KH Pattern. Make sure that `KH Pattern` is showing in the Pattern dropdown.
+Bill Tutte calculated an equation by using the delta of the ciphertext added to the Chi wheel delta. He found that if you took an incorrect start position of the Chi wheels and calculated how many dots resulted, the random nature of the characters meant it would end up being roughly 50% crosses and 50% dots (on our example, 5667/2 = 2834). 
+Due to the nature of German teleprinter text and the stutter of the Psi rotors, he found that if you calculated the same result where the start position was correct, and therefore the final plaintext was in readable German, there was a 55% chance of the result being a . rather than an x. While this is not a huge change, statistically, over a whole message of a few thousand characters, this difference was visible. 
 
+He also found that it was possible to do this calculation on just two of the Chi rotors at a time and still see a statistical bump which cut down hugely on the number of start positions as the calculations could be done in smaller sections.
+
+We can therefore run his equation on Colossus, calculating the number of dots for each start position of Chi rotor 1 (41 positions) & Chi rotor 2 (31 positions) in turn and find which start position has the highest number of dots. This means we only need to check a relatively small 1271 start positions which should then give us the most likely start position for these two wheels. While this is still a large number of calculations for a human to do (two deltas * the number of character in the tape * 41 * 31), a computer can calculate and count this with relative ease.
+
+Firstly, click the dropdown marked QbusZ and select the `ΔZ` option, which is the delta of the input tape. Then click on the dropdown marked QbusX and select the `ΔX`, this is the delta of the current Chi wheels. This means we are already adding the five separate impulses of ΔZ+ΔX and sending that to our calculation bus.
+
+Now we can select the Program to run dropdown and choose the `1+2=.` calculation. What this is doing is setting the addition fields to add the data in the Qbus impulse 1 to the Qbus impulse 2 and check if the result is a dot.  If it is, we add one into Colossus counter number 1.
+
+You should at the point get a count in the output section, but this is only counting where the start position of Chi rotor 1 & 2 are set to position 1 and working out the calculation all the way down the tape. What we need is to step each wheel one at a time so we try the same calculation on every possible start position.
+
+Before we set Colossus to do this, I recommend setting the CyberChef auto-calculate check box to off. While it only takes a reasonably fast computer a few seconds to run the full set of calculations, it can be a little annoying to do this while setting each of the last values.
+ 
+To do this, select the dropdown marked Fast Step and set this to `X1`. In the Slow Step dropdown, set `X2`. This means that for each time Colossus counts the whole tape, it will step the start position of the Chi 1 rotor on one place. Once the Chi 1 rotor has done a full rotation (41 positions), then the slow step Chi 2 rotor will step one place. This is repeated until the Chi 2 rotor has completed all of it’s 31 places too.
+
+If we run this now by clicking on the Bake Now button, we will get a result printed out for each of the 1271 possible start positions. To make this easier, we can choose a Set Total value which means Colossus will only print out a result where the result is above our set total.
+
+The calculation to work out what the set total is for the 1+2=. is as follows.  We are using two elements of the five in the ITA2 characters, X1 and X2, so the expected random score is half n, i.e. 2834. The standard deviation(sigma) of this is ½(sqroot(n)) = 37.6 which, for a 1+2=. run was usually set to 2.5 times sigma up on the random score. This is 2834+94 = 2928.
+
+Type `2928` in the Set Total value.
+
+Finally, start Colossus running by clicking the `Bake Now` button. After a few seconds, the printed output will show displaying any start positions for X1 and X2 where the count is above 2928.
+
+Each line on the printer shows the fast and slow starting setting then the result. Each of the five counters on Colossus is shown by a single lower case letter. Counter 1 shows as the letter a up to Counter 5 which shows as the letter e.
+
+You should find the top count on the setting where **X1=31** and **X2=5** with a result of **3109**. This value is about 7 sigma above what would be expected for a random string of letters – absolutely certain! 
 
 #### Calculate Chi wheel 4 and 5 starting positions
 
+Now we have the start positions for X1 and X2, we can use those to calculate the rotors starts for X4 and X5 with more certainty.
+
+The calculation we will use in this case is called 4=5=/1=2 where the items to the right of the / are known. This means count results where impulse 4 = impulse 5 where the known values for impulse 1 = impulse 2.
+
+We are still using the delta values of Z and X so leave these as before. Choose the Program to run and set it to 4=5=/1=2.
 #### Completing Chi wheel 3
 
 #### Calculating the motor settings
