@@ -14,9 +14,11 @@ Colossus was even not able to run a sequence of algorithms or with the results o
 
 Once the start positions of each of the twelve rotors are calculated, we can use a Lorenz machine to try to decipher the final message.
 
+Follow [this](https://en.wikipedia.org/wiki/Cryptanalysis_of_the_Lorenz_cipher) for more information on Cryptanalysis of the Lorenz cipher.
+
 #### Wheel breaking
 
-We will assume that we have already broken the wheel patterns for this message. Wheel breaking meant working out the pin settings of all 501 pins on each of the twelve Lorenz cipher wheels. This was generally done using a few methods including from messages in depth (where several messages were received enciphered with the same key) in a process devised by Alan Turing called Turingery. Later, a new process called rectangling allowed wheel breaking potentially using a single long message.
+We will assume that we have already broken the wheel patterns for this message. Wheel breaking meant working out the pin settings of all 501 pins on each of the twelve Lorenz cipher wheels. This was generally done using a few methods including from messages in depth (where several messages were received enciphered with the same key) in a process devised by Alan Turing called [Turingery](https://en.wikipedia.org/wiki/Turingery). Later, a new process called rectangling allowed wheel breaking potentially using a single long message.
 
 Colossus could help with rectangling to assist with wheel breaking, and Colossus 6 was used almost exclusively for this, but in general, wheel breaking was done by hand methods.
 
