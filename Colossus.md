@@ -1,3 +1,5 @@
+> Article written by [@VirtualColossus](https://github.com/VirtualColossus)
+
 ## How to use Colossus
 
 ### About Colossus
