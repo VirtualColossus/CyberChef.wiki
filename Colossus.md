@@ -22,7 +22,7 @@ Breaking the wheel patterns has given us the current pin settings for each of th
 
 ![Colossus Controls](https://virtualcolossus.co.uk/github_img/colossus_controls.jpg)
 
-On the Input section of the Colossus Recipe, you will next find three settings for assigning which of our inputs we wish to assign to the Q bus. The Q bus is the main calculation bus where we can set a number of different logic and conditional calculations for Colossus to check. We have three inputs to choose from and each can be set to input the direct values from the input or to the delta of the input. The delta is the change in bit pattern between successive character bits, it is zero if there is no change, but one if the bits are not the same. This means that if two successive characters are the same on each of their five bits, the Delta is all zeros which is the "/" or null character. Natural language has lots of double letters plus teleprinter shifts and punctuation can also contribute significantly to a large number of null characters in the delta input. The QBusZ input is the data from the tape, the QBusΧ is the input from the current Chi wheels and QBusΨ is the input from the current Psi wheels.
+On the Input section of the Colossus Receipe, you will next find three settings for assigning which of our inputs we wish to assign to the Q bus. The Q bus is the main calulation bus where we can set a number of different logic and conditional calculations for Colossus to check. We have three inputs to choose from and each can be set to input the direct values from the input or to the delta of the input. The delta is the change in bit battern between successive character bits, it is zero if there is no change, but one if the bits are not the same. This means that if two successive characters are the same on each of their five bits, the Delta is all zeros which is the "/" or null character. Natural language has lots of double letters plus teleprinter shifts and punctuation can also contribute significantly to a large number of null characters in the delta input. The QBusZ input is the data from the tape, the QBusΧ is the input from the current Chi wheels and QBusΨ is the input from the current Psi wheels.
 
 The Limitation dropdown can be used to assign the limitation used on the Lorenz machine. A number of different models were released of the Lorenz during the war, each having a slightly different method of calculating how the Motor rotors stepped the Chi rotors. This setting will be needed when calculating the Psi rotors later.
 
@@ -118,14 +118,142 @@ Congratulations! We have our Chi wheel settings for this message.
 
 `X1=31, X2=5, X3=10, X4=15 and X5=8`
 
-At this point, where we can calculate the de-chi of the message (the result of the ciphertext minus the key added by the Chi wheels), the job was generally passed onto the Testery where code breakers like Jerry Roberts would manually work the final Psi and Motor settings out. This meant the limited number of Colossus machines could get on with the next break in for another message.
+At this point, where we can calculate the deChi of the message (the result of the ciphertext minus the key added by the Chi wheels), the job was generally passed onto the Testery where code breakers like Jerry Roberts would manually work the final Psi and Motor settings out. This meant the limited number of Colossus machines could get on with the next break in for another message.
 
 Colossus was quite capable of working through and calculating the settings for the whole message so if you're up for the challenge, you can continue on to see if you can get all twelve settings for this message.
 
 #### Calculating the motor settings
 
-#### 
+This can be achieved by counting the number of / characters in the delta deChi in all places where the Total Motor = x (Total Motor is the basic motor, caused by an x on M37, plus any limitation such as in this case, X2 one back).
 
+From now on, we'll be setting the controls manually, so select the K Rack Option and change it to `Top Section - Conditional`.
+
+Check that the QBusZ is set to `ΔZ` and QBusX is set to `ΔX` (as all the start settings for the Chi wheels are now set correctly, this should give us the deChi).
+
+Set the Limitation drop down to `X2`. (This means the Total Motor value that the Lorenz used to decide when to step the Psi wheels also uses the value of the Chi wheel number 2, one place back to make the stepping pattern more complex. This was used on the Lorenz SZ42a model.)
+
+Set the final Start X3 option to `10` and confirm that Start X1 to Start X5 now have the found positions 31,5,10,15 & 8 respectively. All the other Start positions should be set to `1`.
+
+Before we start setting the algorithm, we can use Colossus to find a value for our Set Total for this motor run. First, we can set Colossus to count all of the characters into Counter 5.
+
+Set R1-Q1, R1-Q2, R1-Q3, R1-Q4 and R1-Q5 to `Center`, uncheck the `R1-Negate` and set R1-Counter to `5`. Make sure the R2-Counter and R3-Counter are set to blank.
+
+The output will show Counter 5 giving the result **5667** which is all the characters on the tape. 
+
+We would like to count all places where the Total Motor is set to x which requires the use of a special switch.
+
+Change the K Rack Option to `Bottom Section - Addition`.
+
+Set the Total Motor dropdown to `Down (x)`. This causes the Total Motor signal to only allow counting when Total Motor is an x.
+
+Check the output again and you should see that Counter 5 is now showing a value of **1815**, the number of places down the deChi cipher text where the Total Motor = x. The random score is 1815/32 approximately 57. The sigma is 1/8(sqrt(7 x 1815)) = 14. The motor wheels on this pattern set at about 10 sigma, so change the Set Total to random + 10 sigma = `197`.
+
+Back to our motor setting calculation, to set the motor wheels, first we want to put a / character (all dots) onto the first row (R1) of the Conditional Section and set them to count into Counter 1.
+
+Set R1-Q1, R1-Q2, R1-Q3, R1-Q4 and R1-Q5 to `Up (.)`
+
+Make sure that `R1-Negate` is not ticked and set R1-Counter to `1`
+
+For the Step settings, we want to set Fast Step to `M61` and the Slow Step to `M37`. This means the 61 pin motor wheel will step after every run but the 37 pin motor wheel will only step once the M61 has completed a full rotation.
+
+Click `Bake!` and wait a little for the output. This is a big run so may take a few seconds.
+
+You should confirm that the highest score for all possible starts is **247** at **M61=59**, **M37=26**.
+
+We now have the settings for M61 and M37 so set these in the start positions.
+
+Set Start M61 to `59` and Start M37 to `26`.
+
+Now, on to the Psis.
+
+#### Setting the Psi wheels
+
+Now we are starting to get to work on the final plaintext results, so setting the Psi wheels requires the direct Z, X, & Ψ signals, not the deltas. Any limitations must be set (in this case the X2 one-back limitation).
+
+Set QBusZ to `Z`, the QBusX to `X` and the QBusΨ to `Ψ`. Check the Limitation is set to `X2`.
+
+The most common character in the plain text is usually "space" which is ..x.. in ITA2 code, thus checking for maximum count of 1+2=., 3=x and 4+5=. should set the Psis.
+
+Psi1 and Psi2 can first be set by doing 1+2=. on the Addition section, so lets first clear any counters on the Conditional area.
+
+On the Top Section - Conditional, make sure R1-Counter, R2-Counter and R3-Counter are all set to blank.
+
+Change to the `Bottom Section - Addition` K Rack Option.
+
+Check both `Add-Q1` and `Add-Q2`, set Add-Equals to `Up (.)` and check `Add-Counter1`. Set Total Motor to `Centre`.
+
+The Fast Step option should be set to `S1` and the Slow Step to `S2`.
+
+For our Set Total this time, since we are working with two elements, exactly the same as our very first calculation on the X1 & X2 wheels, we can use the same value of 2928.
+
+Type `2928` in the Set Total value.
+
+Click `Bake!` and await the result printout, it should show a clear maximum count of **3634** at **Ψ1=32** and **Ψ2=36**.
+
+Again, we should set these known values on the start positions ready for our next count.
+
+Set Start Ψ1 to `32`, Start Ψ2 to `36`
+
+Now, set S4 and S5 by using 4+5=. which is going to be almost identical to our first run again.
+
+Uncheck `Add-Q1` and `Add-Q2` and instead, check `Add-Q4` and `Add-Q5`.
+
+Change the Fast Step to `S4` and the Slow Step to `S5`
+
+Click `Bake!`.
+
+The printout should show another clear maximum count of **3705** at **Ψ4=9** and **Ψ5=43**.
+
+Set Start Ψ4 to `9`, Start Ψ5 to `43`
+
+Nearly there! Our final count is to find Ψ3 using 3=+
+
+Uncheck `Add-Q4` and `Add-Q5` and check `Add-Q3`.
+
+Change the `Add-Equals` dropdown to `Down (x)`
+
+Change the Fast Step to `S3` and the Slow Step to blank.
+
+Click the `Bake!` button one last time.
+
+Maximum count of **3055** shows where **Ψ3=11**
+
+Finally, we have our Psi wheel start positions and our full set of start positions for all twelve wheels!
+
+**Ψ1 = 32, Ψ2 = 36, Ψ3 = 11, Ψ4 = 09, Ψ5 = 43**
+
+**M37 = 26, M61 = 59**
+
+**X1 = 31, X2 = 05, X3 = 10, X4 = 15, X5 = 08**
+
+Well done if you made it this far! 
+
+Colossus did not have a setting to directly output the plaintext message, although it was possible to check it one character at a time to confirm a good setting. More generally, it was possible for the operator to run a quick count matching a number of different characters and confirming that the most common ones were the highest count (for example space, the figure and letter control characters).
+
+The next step in deciphering the message was that the start positions would have been sent on to the Tunny machines which were electronic, rack based machines which were built to emulate the Lorenz machine. The found wheel positions would be set on the Tunny machine and the ciphertext typed into the teleprinter attached. If all was well, plain German would come out of the printer!
+
+There is not currently a Tunny machine operation in CyberChef, but there is a Lorenz emulator so we can use that, but there is a slight problem! If you type in the start positions you now have into the Lorenz machine to decipher the message, you'll find it doesn't work .. what's the problem?
+
+The reason is that the Lorenz machine's rotors actually run backwards with respect to the setting numbers on them! If you start Chi wheel 1 on setting 10 for example, when it steps after enciphering a character, it will move to the position marked 9, then 8,7,6 and so on rather than the expected counting up. Bletchley Park didn't know this of course, so when they numbered the start positions, they assumed it was counting up. It doesn't matter for deciphering the message as long as they were consistent, but it does mean that the start position and pin numbering between the Lorenz machine as used in Germany and Colossus are reversed!
+
+This is the reversed wheel settings for Chi 5 (with 23 positions).
+
+| Machine | | | | | | | | | | | | | | | | | | | | | | | |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Lorenz | 23 | 22 | 21 | 20 | 19 | 18 | 17 | 16 | 15 | 14 | 13 | 12 | 11 | 10 | 09 | 08 | 07 | 06 | 05 | 04 | 03 | 02 | 01 |
+| Colossus | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 |
+
+You can see that our found setting for X5 on Colossus is 08 which means, the start position on the actual Lorenz machine would be 16.
+
+Therefore, if you want to decipher this message on the Lorenz operation in CyberChef, you must use these start positions.
+
+**Ψ1 = 12, Ψ2 = 12, Ψ3 = 41, Ψ4 = 45, Ψ5 = 17**
+
+**M37 = 12, M61 = 3**
+
+**X1 = 11, X2 = 27, X3 = 20, X4 = 23, X5 = 16**
+
+Click [this](http://127.0.0.1:8080/#recipe=Lorenz('SZ42a','KH%20Pattern',false,'Receive','Plaintext','Plaintext','5/8/9',12,12,41,45,17,12,3,11,27,20,12,16,'.x...xx.x.x..xxx.x.x.xxxx.x.x.x.x.x..x.xx.x','.xx.x.xxx..x.x.x..x.xx.x.xxx.x....x.xx.x.x.x..x','.x.x.x..xxx....x.x.xx.x.x.x..xxx.x.x..x.x.xx..x.x.x','.xx...xxxxx.x.x.xx...x.xx.x.x..x.x.xx.x..x.x.x.x.x.x.','xx...xx.x..x.xx.x...x.x.x.x.x.x.x.x.xx..xxxx.x.x...xx.x..x.','x.x.x.x.x.x...x.x.x...x.x.x...x.x....','.xxxx.xxxx.xxx.xxxx.xx....xxx.xxxx.xxxx.xxxx.xxxx.xxx.xxxx...','.x...xxx.x.xxxx.x...x.x..xxx....xx.xxxx..','x..xxx...x.xxxx..xx..x..xx.xx..','..xx..x.xxx...xx...xx..xx.xx.','xx..x..xxxx..xx.xxx....x..','xx..xx....xxxx.x..x.x..')&input=Q1RCS0pVVlhIWi1IM0w0UVYrWUVaVUsrU1hPWi9OTkxIK1dCRlNCTUpNLUUzTE1UUFlKLlpKRFlJM1RaWkZWUlArUkVXUVlPUU1VM0ZOVy5UNFdCM0lFUENKLUEzTFdWUlNaWkVDTkdRVlVGSE8uUi8zVlpSRi5ZNFhFREdYWkozUlMzNEFSTFpEWlRVSE1HK0hILy9ZK0UrQy1ORSstLUdFQVRVK0VQRVZMUUVNS0NMQ1pQLUhYM0MzTytDUkg0RC1STElWT0xISkdOSS4vTU40SkRCL1BSWVpWM1FPRDM0REFHTzQrL1RDUytDVS1PRFhNUkhQUENDQ0QtTVdISk8vVFJQQUVMUkVJRlZWTEFCU0RNUU9SRjRUSFkuVVFUSVRFUFlYQVozRFBOSS9JKy5VUFRDQlQtQkovUEVRRlpBL1BRNCtaNC1JUExCRzRDT0FSVC9ZQzRDSkwrRVJOVlRSU0hPS05TU0xHRkorUUpSL0lUWUhXRlFDUFhDWS5aLlgvVktUQVIuTEJYUUs0SkkvUCtZREVNL0xQQkxLLkNYLy4uUUhCU09BTy1GSEpPUllWQkhRRVlURjMvSS1XWjRKLkVZQ1lURU1HM0RZM1cvNFZTRTMvWEFSM0pFWDQvMy9MSTRWL0lBVkxUT0RFLTRIUExXVVdNQy5ZRUpPVkZaKy80RUFJSlhVVCtHLy5LWVFGNERTVlNJUExXWkUuWFRaV0Q0RS5FWUkvLk1CSitTVlgvR0JXLzRSVE5TR1QtVEYtKy1KTzNVRS8zWlZFUUtZVkNVUistM09NQytZVStVR01CQ09PNC5HUkhWRy4zK1pGQjRDM0orUVdDUitESEtRM1hGVFVLVEJHVlhFUS5QQ1U0WExXLUcrUkpPRERZTElKVlNYT0pVR0tUVk5CR01QSDRESSstLStES0ouTVlCRFg0TFVXQVhELStQMy5GQ0JXR0RaUVNRTVBOQkFPRFpNTU0vQ1MzQUpIRUdETlpUNCsuSElBM1hPQ0hITkJFU0RTU05JUVMzL1AzUVFFSkRUQVFaU0g0WFpUR0JYTlBRLVhGVkVPTUhVVVNDLURTQVdFQkZKNEdZSVFXNDRXUC5XLUlNR0haQ0pZL1RMQldaVk1OVS9DRVRXQUYzVEJQSVJMV0RSKy5XSkJCWUVRLk9FV01VQUZEK1RQTzNYNFRHQUdQUk0rL1ZZSS9aVFNBQzNBLVFXUEVJRCtNSE1GVEUrQ0YvM1hPR0ZITlg0V1ZXRjRUVE1DQ0FMRjNULlZZNFBZQkNNTFEuTVpSVlBTQStZUUwrWENZLi1TRU4tQ1pVQ1JDWi9QTkJFNC5OT1UrRTQtSk1PQTRHQVNLL09XRldWVFNMTVZJWlZLVFlFQUZaWUtDWFUrSVdRWElES0pRSU9ZVzRBL1RNVEJJUkJVWE9TTUdPTistVzRVM0lCRUdFUlJGWEFQUTRKWElCRDROSjRNRS5ERFJTUVUrS0pQSFovKzNUUEtWLU9LRDNTQlJERTRXWklWVlpMWEpXV0wvU0svLkpYRi5PWEdUUlZKVVNXMy1YVC80VkZSSkJZNEdITExCV0pZRVdDRlpYR01UR080SVFFUU1HKzNDUTNFWldPTkNNM05KLy9aQUFQWE5OLTRJV0IvU0UrRFM0U1czSU9IUS0tQ0lDTUtURC5BTS9LLUFCU0NQRCtWV1hLS1ZOLzNQVUErTkVPWkEuV1dVS1crWkRUVUFSL0JJLlBHVlJGVVMtL1VTLlJTRFRIR0tFU1ZCLkdXR0dWREhLRlc0L0ZXUE4uU0RSTCtHUlovS00rLlItREhQK1FDLy9FRS9PR0crWVZKLkdIREZGSVhVRUVPTElNQy5DLTRYNE0tR1QzREJCWEFOTS9GRVIrUUwzWlMvNElGU0ktTC5ZK0tYTU1SLUhNQ1JVVFpRLUxDTEVSU1FMQk1ZWEsuRlVWS1ktSUErLURETlFFRS1URURXVUlCM0NKWUU0RE1UM1lQUEEuLkFLUVdTWC5ZVC9KSEZJSlMvKy8uLytHTklSS0FOL1VTWUw0U1cvQkwuQk5UUkNGSlBULkZNQlpMRVJFRllKL09YWFFJWFQtL1QrSUJNVU5XTC1KRy0rT1JKWUpMT1ZaQkpES080UUpGRkUuVFBKR0xZLy5WVFUtNElaQktHVkJTQUdXSU4vTi4tRUsuSk9XRC9HWVkzL1NKRkNZRUtZL0hXLk8uVlhUUFNaVlNIVUEzTjNRSVgtK0FQSlI0M1dRK0kuQS9MKzMvR09MLk1XLy9LUy4zUTQrM0xFRFZZK1ZEUE9HK0RKWEhKRlhCUkszU1YuTVBaRSsvTkxJQTRORkVKUFhZV1lVVUtYL1VZV0dVLTRWRjRPVjRSWkwuSEtNUlRRL01IQi9ORC9WV080WklOLzREK1pYLlBaWi4rV09DTkVOTlpWSS1JRU5JTFUuWlNIVUpLSU9GWTNZSkpBM0lWUk1OV0VOQTNGUUxRNFUrUktYUi5JRktXRUZYL1ZaR09VTzRNWVQvLlBTMy4uVVhOSEFOSUdSTElULS0rS1hTR0FHRDMrL05PL0grR1pXTUJPTi9RU1NCUVJXQU1WL0FPQklWUldTSFNLM1dCM05IR1RRUzNNUTQrRkRQSVdJK1VDTU5LQktVT1NPM1VFWUNMVFdBRURQTUpIRUhFLzNOR1Y0UFlaLysvK0paUURFK0pTWlpKSVZXL1ZRR0RTSlZUVUFMLVAuSytWSlJaM05GUFhVQ1pZQTMuTE5BT1RCVzNBVFBVQVVZTi1KNE1NM09BUVRNVVlJQ1hORi1PTi1MKytLM1JNUFNYLkNFU1NOVU5KSVpBTkhGU1lUSi5YSUZQSkFZUU1OQy9RVElCLldXSi8uRk5ZSy1BQzRSQzMzUkc0SFIvVStBVkYrSlJKR1JXUERUWE9XS0lWLVBBTVBNRFdSQ01SVUlMNFYtUERXVC9YSi9TT0VWUlZLV01HSlJQRlNVVy1NNC0tWUdLSk1JUExRT0dXSVRUUE40LlcrTC5JVldSVFkuLS5GSVBHNFdOSkZSSFlPVlczT0FZUEpQL0RKSklBTVJaT1UrWi9DSUhVQ1BWVDNCQ0xDSlZBQ0pMTFFMLkw0VkwuWitQU1ZORS1JVUsuT0pLTk9XSEtHQ05aM1JFSVdIS0VPL0kuLTNaU0pNTi1XR1BBRFNBQUouLUkvV0tNU0hHVlRISStJVFNJSUhaQlNQVVctRUlZREtUNEFCRUMuSU1EVFZFVCtTQy5QRUg0Sk9XRExQS1BaVitVWEtUL0ZKSytVQUNXSkNNWStZU1JZS1JFTi9QQUIrU1NBVFFCWVEvVC5aLi5YTDNHU0VXQkQrTlU0R0xXM0QrM1VLVE9QSEpYWlhWVFNKUkhVRFQrLU9YVk5JT1ZHUitXT1pWUlhKSlZEUU9UQ0VEUEFXSVcuVkVCLy00SExIQkJIQ0ZaK0hLWEEuLUZKQ0lJSFZCWFJHVEhFRFFIQ0FGLS8tSVgzTEZFTS1VK1FOLkYzT1crSUhGUE00M01aLkFZTVlMV1VBTk5ET0lDSFVKRC9QS0EvVC1VLkxBQ0MuT0ZWUEdZQ1RXTy1MNFBTUUNXWkNUT1ZPM0pOUU9ZL0MvNEpTWlpUS0E0RE9TSC5ITFEzQ0dWVkY0UitZVVJJSFg0LitLTU1HTy1UUVdWSEIvUDQuWk1ESlpHT0ZBRVNKTldLV0xWM1ZRUk9QUU1aM1EuTlUrVlAzRUpaUVFGSEUrM1IrTldVSUdSQ0xYUCtZTVBYVk9PTS9KLUYrV1o0K0VIWFBUSUFBS0srLVhHVFFPS0ZFRVFWUFNGUENaVkVQVUZRS0hFLUNXTy5CSi0uQVBWTk1ZUEVBLStFUUVSVkRQVDRIREdOR0NJLUstKy9RT0ZETFNBTk1DUkxBQ0NSVklKQlRLSkcuQlhOQUNPTEtZRUxCTC5YTytVRytDRVBOTFZRS1IrSUVZWDRNL0RJLlJLLy9SQUVHUE1EUU0vUllLRi5aVUxUM0RMWCtRVy9OTFpXT0ZGSUozRFVQK1VYVFNNUVpaRU9PWUVERCtRNEtMUVJFLjQrRlJVTURMR1JYSUtBRDNIUEVPTC5RQlBJSFlNQ1NTLktNTUJSU0tES0s0Q0xINEdCU1pCR0hCR0cvUUdPVC1RREkvSlRFRC1LVCtBVkktQUdPWFRTK0ktSFNHLzRVWVMvRi5WM0dDLk1LQ1ZNTkxPWS5NSlhOL0IrRFJIRC5LUS5SU0pLSU4zVS5DSkdOSVZTWSsvK000RklJV1NDT0hXK1MtRUJUSEdLVUJWQUVMSUxWWEVQVk5UWVNBREpSVEhMSlJGU1JSRC1CSEVXSy5EV1BRRlFNVk8uRVBJVis0Q0JIQ1VORVVFU1JGTE1URVdBRVZNVkVFUVlTWEdBSFpDVFRRUkUuRVkvWiszSktRLUZKVUVBSlNXUklDSU9FMzRIV0RWQkFUTSs0TFBHSEZQUFFCM1BSL1E0UE9TRU80TitGUEFMTFotWUY0RkxXUE1HWFBJUitFUVkrUTNQQlZPWkIuQ0RORFAzLS5aVlBTNElUVFVEVUZTWkQ0LUNPL0VFSVpGSUUuQzNTWFNaRi4vSkRWQ0xVT1BCKy1CSElNQkVPM0dKWllOLTQrRkNHTFJJV09MTDQzSVNURlZVRVpVQkxPNE5HRVlTK0NCVEdHVExIK05FLS8zU0NEWStaUy0uWUVOWVUrTFI0LVBOR1ZTWU1IQVdRWkpFSjRSK1ItU1RFK1RNVE1YSi9IUk9PUkxUVTNMQ05SRllZSU5FSlcrVFpCSC9YU0VYL1FVKytDSktVS0pNVjRVTEM0SlhRVytZRS5ZLVlESkhIRi5BVEhUTisvQlpQLUIvQVpQRkhTU1dWTldJL0xEVUhWSFVXVS5LUEFSLS5BLVRNMy5GWERQTktMSFpITjRJVU4tM1dFV1NBL1NDUy1HNERESkZOTUFBWUxPVzM0S0IrWUVYTEZXWU1BLUJLUEkzR05DRERNWlZOUUJGVVdRL0pBSE9SLkRZTDNOL1JSUlBKWVZKUExELTNTVVdOVjRNSzRPTVVYVEFYQlFZSVFDTEZIK1YtREEvUldZT1NCVkdKQ1ZSRk9aQ0JTV0EuWFctT0xYSkJOSFRTUEhTQ1lIKy40K1JYQldDRlZGM08uK1JGVUlIT0hRWFJCNEc0UUpXS0hQVC1EREVYVy00Li9UVkhZV1AtWENaSUhNVURaUUlCTk1ONE1OVC1HWEE0Q0xaTFJYVVVVT1IvQjRYT1FMQy5JWk9NLlBBVUVYUkouR1JOQlFHUlpVUS5JU1dFUy9ZTUsrQVdDVFE0Ky1XS0tBNEhaLS8uLlhUUERCV09BM0VRRURWUE1ONEJYSEJHQ0dXQlBPQ0hJWVdFNE5QM0lMSVFQLkdDWkEvRkVLVEVPTUwrQ09PRi9UVk1RM1dTREtHLy9FRVhPSS0vU0dGVFdLT0crRC5JRk1KUEpMS01ZVlIvS0lQRC9RVktRUksvSDM0QkhQTlQ0WkIzWE4tNFdQM0hTWkVXRkdOTFdXWFIvUEpHUkFFUUUtTEdNQy1YQzNXLkQ0QkdMVURERVhVVytLUk9ZLUcrSExQRFFHSURSRS4vNEFXVS1IWkpVVFZBSkRMLUZCV1RKTi9VTkZaR1dQU0hPSEJLQUorQVBCWFZBM09ZQlU0SEZYWlZCU0wzUy1PL1FSQzNZQ1ArRkREWlpFR1ZUMzNEVEs0RFlXLVZBLVIrRy8tLUlQUS9XQlpULlNMT0NIRTNQSFFOVElJWUEuR01OSTRZM0UrRFEzSE0zQjRVQklXQVQtTy1WUlAzL0VGL1dSQklKUS1GK1FFUUU0Vi9YQkVOK1JNS0U0NEYvU1hVUEdXVCtUTy8tSUgtVDRDQ0VMRy9SR1ZBVk4vSVpQTkJBTEZDR1JZTEpKLlFZQUpIUEJOQ0JCSE9BTEs0UlNRRUZWQTRJLlZHLldGVy1NR0guM1JIRFhGSk1JTVJQSy1SSy9YM1Q0VExLUFVBT0NJWVJIL0xOQkVJLklSRjRSLUNJSS1BVFFHQy9DU0srLUtDU1JJK0ZTSCtCNEQtUEdFT1NMSS0tWFpXM0REUUhKM1c0WlhZNDM0LStTUlctVCtFRlIvSkYrSC5TTzMzUkVVRFYrLS00WkVUT1lUWEZaUzRBWkRGVEpOSVVLLlArQVlEQVdMSEdVQzNFLkkvTk9SU01XTFpRRUZRVUdJM0ErLldBLk80TU5MRVNWNC9EUVdPQlFKTlZLRlhDWVpITlktTDNFUUIzWlFPSEVHRi9PWkhIUVBSSktPTVYtUUlQREJSTVlYS0wvWE9OL1ZEUi9XU1ZQV0pFSU9JUi8uUEpaUFlJSytKUU9aWS1YWE9DSVBMUkhCWkwuQ0dKV0JRK01XWEtOT0ZYTVMuUlVLK0E0TkZKQUZZRUtFLkFaV1hKTkNQM0JURk9BK1pVTC5SSFRYLVNWNExQWStWT0NIRVBRREZXUUZJQUtZRytVNFlESy5FUFpQVFFHSEdUSlpUQkdXNEdWRlNZRzRYSi1DLldXUEdSS1hIVFVGV1IvVlNDRVpPLlpRS1ZKQ0RNRk1YRytORy1CRlZLLi0rVEhFVUFIQS5VRFBXLk1EQ0lSL0ZISlhORFNSV1BZQk5WLUNRVS0uVy9BVkFFR0pRM0lPLi0uRS9GQ0JGWEROREEzL1lJVUtNLVFWUjNDRFlHSEtSWkdRSlpZRE9FNDNQS1BLSy80Sk1VK1UuVkJTQ1BNRkNRLlpRTU9OTkhRU0dCVVVFR0hCTlErS1lWLk5LRUREWjRJNDNHSVhKU1FXS0tQSVNTWFJaUEgtLktRVUVOMy8rRldZQVRRVVFYT1hFTlkvTVNXWkZaTUxGU1o0S01VUE8vQ0lQQ1RTTEdFVFJJLkxMRy9MSkouVFJSK1FDWVNYUUVXWlhNTy5ZRitZWDNJWDRLV1BSRklWTVVVWlVFNEhEWS8tLUJMLUlBVVRTVkpNS1pZSkRBQlhDSy1QQi1IUUdZWkVTTE5LR0VZQllOWlhYTkVXL1NZSEFNU0xaUkcrQU0vT1BDLy9JQ1RKVytHMy5XQitEQUdGVVJIVlJMSFFBNEFPVjRaWi9KVUZNVkVPWVBCVURGM1UzS0paTi5FQlRIR0pBRkFNWkRVUUVIR1JBTk9VWFhCTktYVjRJVU8rTFlOVC5MSUQuSzRXTVlDSEJXU09LQVozSEhXTy5TVVQzQ0RXUys0UjREK0VJWU1PQ1BDSUIrLjRMUkZEUVpZK1kvVkJJWVhPM0tUL0stUFVPRlAvUTMuK1pZWFQzTEFKSFcrREdGWlBZUlRKWVNURlZNTEVXTC0uUzNGTlNYWDNQR0IrLitNL0dRSFpKUS9LL1ZaVEtNVksvU0YzQ0JTUlZMRlZDSExaS0pXQ05GQU5BQ1grSlFMSU40TzRZNFdNWVNMR1hUNDNSSEZLLitISUorNEVKUUJHUFBPSEdTQitDM0tBQlpLWFRVK1AvV0RGVFdNQVVSVURMSytQV0M0TTRUUS5a) to see your final deciphered message on the Lorenz.
 
 ### Addendum
 
