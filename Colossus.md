@@ -8,7 +8,11 @@
 
 ### Decrypting a Lorenz message
 
-This document will take you through an example process used on Colossus to get the start positions of a received message. Once the start positions of each of the twelve rotors are calculated, we can use a Lorenz machine to try to decipher the final message.
+This document will take you through an example process used on Colossus to get the start positions of a received message. There wasn't a set program which would run to work out the settings, it was a matter of either following a "menu" of options of different algorithms to try and sometimes required a knowledge of what worked on a particular radio link.
+
+Colossus was even not able to run a sequence of algorithms or with the results of previous calculations (like we would expect with a computer today), each run required a decision by the operator or code breaker assigned to that machine on which operation would be the next best to run.
+
+Once the start positions of each of the twelve rotors are calculated, we can use a Lorenz machine to try to decipher the final message.
 
 #### Wheel breaking
 
