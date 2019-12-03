@@ -16,7 +16,7 @@ A mathematician, Max Newman, thought that it would be possible to automate the p
 
 By the end of 1943, the first Mark 1 Colossus was completed and reassembled at Bletchley Park in January 1944 where it's initial demonstration completed without a flaw. Many more Colossus computers were ordered and ten were running by the end of the war, assisting in the deciphering of a huge number of messages.
 
-After the war was over, the Colossus machines were dismantled and destroyed and all notes and drawings burned to keep the secrecy of the code breaking at Bletchley Park. The existence of this first step in computing only came to light after 1970 when some details and photos started to be released.
+After the war was over, the majority of the Colossus machines were dismantled and destroyed and all notes and drawings burned to keep the secrecy of the code breaking at Bletchley Park. The existence of this first step in computing only came to light after 1970 when some details and photos started to be released. The final two went to Eastcote, North London and then on to GCHQ in Cheltenham where they ran until the 1960s.
 
 ### Decrypting a Lorenz message
 
