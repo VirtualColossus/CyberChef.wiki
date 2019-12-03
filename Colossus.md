@@ -4,7 +4,9 @@
 
 ### About Colossus
 
-[Colossus](https://en.wikipedia.org/wiki/Colossus_computer) is the world's first electronic computer ...
+[Colossus](https://en.wikipedia.org/wiki/Colossus_computer) is the world's first electronic computer. Ten computers were designed and built by Tommy Flowers at the [Post Office Research Labs at Dollis Hill](https://en.wikipedia.org/wiki/Post_Office_Research_Station) in 1943 during World War 2. They assisted with the breaking of the German [Lorenz cipher attachment](https://en.wikipedia.org/wiki/Lorenz_cipher), a machine created to encipher communications between Hitler and the High Command and his generals on the front lines.
+
+
 
 ### Decrypting a Lorenz message
 
